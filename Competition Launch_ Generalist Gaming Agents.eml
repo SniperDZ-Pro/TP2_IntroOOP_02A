@@ -1,0 +1,642 @@
+Delivered-To: ferik1brahim@gmail.com
+Received: by 2002:a2e:9795:0:b0:3ae:622:68a3 with SMTP id y21csp10936208lji;
+        Tue, 1 Dec 2026 07:20:30 -0800 (PST)
+X-Received: by 2002:a05:620a:444b:b0:93e:d364:c9ee with SMTP id af79cd13be357-949bab431f1mr6395027585a.74.1796138430267;
+        Tue, 01 Dec 2026 07:20:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796138430; cv=none;
+        d=google.com; s=arc-20260327;
+        b=iGWX6uqEDGn1FetfA7Dw/Z/IvWiAxlWm1M32h3bEn1u4gmjLG2J4KmcknZM79N40CU
+         3BdSWDKQdIdYw1S2QMbWEhF97Y291PC4SP7zV2VT7LqD1N5n3hWmZL2spgJv23pVH5hf
+         ICDpQwyIOROS6QPrPrF6jqEv1LofuR/viHJC5H2kqBeorXnd3YqvpbeORjoxGV6TOOST
+         i9imx60SZtj7w+bEHkSdQr8EN+GbZhMH7QVJkAhg2zy66maL/ZIsiKxeP/njnNMQf9fu
+         /1DL1K9dRbyUzwIR633a+Sp7LJ2lLP9GhqNFdvc7ieRPa1YuvwH1M/Rft7CuDZ8fkKUK
+         Lhtw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:from:subject:message-id:gmsai:list-id:feedback-id:precedence
+         :list-unsubscribe:reply-to:date:mime-version:dkim-signature;
+        bh=UUtouKiue2kaR6en2hv4yzdYs0l8gKEyIqn/Sp9p6w4=;
+        fh=jNTr/YKBaoHfcUrjMJM7+OLOyH/ACFElfYqkXsQjlhY=;
+        b=ZS9VfZQtoXS+5ysJAcxjOOV+ltUlSumeGYhrJOaPRJrPrE9GAtnvDAcj+IkRgcZqyk
+         UwiE/1Gwq/Ok1+pXOFW+nGbPKvX3TLeMDX9zWfeVoUrNS6g9kqmPSY8hRsxj4qz2FIKU
+         3rIeKLhIEFByF2KZT2aJm98gBhhDb5k7/qYLtAKqRzea+RdXuC4pgfN1zDPRLD3YTm9J
+         xtoGLhAgK/yl3dTKSFIe0lDag4kMux2taPzTO9DUNGdBIn4GaOPatcOZjw5iiM5c48Qa
+         M/Gc0bCxiJ7b4BnBlLFczsnlwUy30QPO5bJ/B/HtOrepEqh2LzWdfZmm5fQnCr+5wbP1
+         f3kw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@kaggle.com header.s=20260707 header.b=MAljuw4j;
+       spf=pass (google.com: domain of 3b-qoawgkdgovw-zmxtgsiootm.kwunmzqsjjzipquouiqt.kwu@scoutcamp.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3B-QOawgKDGoVW-ZMXTgSIOOTM.KWUNMZQSjJZIPQUOUIQT.KWU@scoutcamp.bounces.google.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=kaggle.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <3B-QOawgKDGoVW-ZMXTgSIOOTM.KWUNMZQSjJZIPQUOUIQT.KWU@scoutcamp.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id af79cd13be357-949bb3d0762sor4644210685a.9.2026.12.01.07.20.30
+        for <ferik1brahim@gmail.com>
+        (Google Transport Security);
+        Tue, 01 Dec 2026 07:20:30 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3b-qoawgkdgovw-zmxtgsiootm.kwunmzqsjjzipquouiqt.kwu@scoutcamp.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@kaggle.com header.s=20260707 header.b=MAljuw4j;
+       spf=pass (google.com: domain of 3b-qoawgkdgovw-zmxtgsiootm.kwunmzqsjjzipquouiqt.kwu@scoutcamp.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3B-QOawgKDGoVW-ZMXTgSIOOTM.KWUNMZQSjJZIPQUOUIQT.KWU@scoutcamp.bounces.google.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=kaggle.com;
+       dara=pass header.i=@gmail.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kaggle.com; s=20260707; t=1796138429; x=1796743229; dara=google.com;
+        h=content-type:to:from:subject:message-id:gmsai:list-id:feedback-id
+         :precedence:list-unsubscribe:reply-to:date:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=UUtouKiue2kaR6en2hv4yzdYs0l8gKEyIqn/Sp9p6w4=;
+        b=MAljuw4jhuJsdlPl08O76NbjvOJdBb3g0+eOG0CRqHQ4/Q2kLyuKrs6FO1dh1EGIfh
+         V/AbsvpAmkZRdxX0JZb0GQ28w07aLwdqrKWD34KXVDSRBTEUBzFptniPm/ZMl9vV2MiC
+         5OzKwQy3Dsxfk5qUc6k5cIfdBMqIf1n/txddhV/A0U/UM+iL23KIgMcAowOLiVZa9XEd
+         3SkUK42Z1Gchu+N60cC3Zl7vX+Z8rXEoO/PfG5DFyU/U/au2OEJtD2Mzc88gqw4Ruc6D
+         iWIJua6wl6zNUdb42wrKCb6TZjYN+YKxrtUXRHXcs2muAvhijL1i05HsN8r3WrbPNn7D
+         +hvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796138430; x=1796743230;
+        h=content-type:to:from:subject:message-id:gmsai:list-id:feedback-id
+         :precedence:list-unsubscribe:reply-to:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UUtouKiue2kaR6en2hv4yzdYs0l8gKEyIqn/Sp9p6w4=;
+        b=RggNpMmtIPXKLIgfZrndDzIkUQAgVpldRqvZNmfIpjxa73BY+W0bd6fy82zBIit/Tq
+         c9FyxseN3JqTWhrF4QyBb4gVHyV0TMKJ+Dr8YpG2adwg1HhPCvCrjO0zbJu18UBlFVWV
+         mG30oG+rmRpZd9Kss8FCBhFMD0uST6mKnPS7PAtgJXpfEIHw0aDtRBZkD8h1CmRFSfgJ
+         SyO22CdLB8poczbAFAdmBj9LiyjY29WC46NEs7EPYI6mJfpyMVoLezsQRUCXB5PYrawq
+         6EO0MsOTk78mry4Wfmfdt4xftXxGSBizIFYLD6LcATbFtHtfZKMFZkhgLg6j8EmIjQ4K
+         qBNA==
+X-Gm-Message-State: APuU4Z+Y4WhTn9AHkJfYmgtVe8uFdhoHWn4i1jkGaEjM86ZqGBFwEtUG
+	05r4vNt9PBKG4hEFis3FkMs9j9tczw4K0ajAoydcNlb2RJid9Zk=
+MIME-Version: 1.0
+X-Received: by 2002:a05:7300:c3aa:b0:385:c28b:a4d5 with SMTP id
+ 5a478bee46e88-385c28baffbmr37841533eec.17.1796137991134; Tue, 01 Dec 2026
+ 07:13:11 -0800 (PST)
+Date: Tue, 01 Dec 2026 07:13:11 -0800
+Reply-To: Kaggle <no-reply@kaggle.com>
+X-Google-Id: 4424452
+List-Unsubscribe: <https://c.gle/AGSJxQziZttCcAJqMGT_7ZwGa45QgXUlnr_SZicrsnPCO5E7kkfEaa_VHPNf8AjEyIvwFg0CV4SBF3BZQRQoo-lBGm4Pycmluzwhgmedjkvt9HCj5NS2hiujmQeB0rUG4yn22YQvCWNucU1sSXMdYcKcJcqkqupuEOwc8Tq-Wy6Zwsrlb3E7_ZLbEUkD5TDHHmdDtiiXELoiQDxFGI-37xF0Ttmdx4DSRg>
+Precedence: bulk
+Feedback-ID: P2603-0:C20406150:M111203721-en-US:gamma
+List-Id: <d3d572f2a797bc005fbf0c631ac17de03856ef11.google.com>
+gmsai: false
+X-Google-Notification-Metadata: EgA
+X-Notifications: 4888599f50810000
+X-Notifications-Bounce-Info: AS2u1iZc1v7waGV2-_oULiqNj6FwV1zRbHII8V0rScuOM4q04ICDM3btt_oCHeMWvfYpbcqeXBoJb95WXemU0zxzXHHHNnfUK8UHYSouqe_oZpOd3bYA7PrvmOADR7e-NsjfDEb2PNQcafk8hTgJtTdagVUL4j3hWpCf25rcTjGVilcD4hl-K8zznqzTm1-kVP5hqInbB0EQI2mugBjnLZGm4mUti4zxToyz_S3bIbh11o3UdLs5RBuyyGbiVq04EHBslOzCoaAKWslrdMlqjgAE8316CP_pLHRD-J19hGexRvDQ2h35v75jGbLpkLjfuFPUqc3PqnoaaQMtj1taPzpUxNJaWXHvCDY3cJdcYhTWIy-VsKACBR4buiIPj4xybGP-o1oM2AfMMNnAwOVx4W06GbJq6DKNuefrNYL6ItXYeV3rsV5J2bsitZPyqpPxAjCUz7B8whRCTNhl5FhCRQ2CFzMVizZUq7JzQqPzrw-Zur_MNjAwNjA0MDQxNTM1NTk2OTMzMg
+Message-ID: <496406dc68c7f813117ba4490bfdcd7c2752aa91-20406150-111851821@google.com>
+Subject: Competition Launch: Generalist Gaming Agents
+From: Kaggle <no-reply@kaggle.com>
+To: ferik1brahim@gmail.com
+Content-Type: multipart/alternative; boundary="000000000000eddf6f066193f6b5"
+
+--000000000000eddf6f066193f6b5
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+
+Kaggle
+
+
+
+
+
+
+
+
+Hi Ferik Brahim,
+
+Most AI agents only succeed in the single environment they were trained  
+for, or in turn-based tasks that pause while the model thinks.
+
+
+
+In this competition, you'll build one offline agent to play 32 browser  
+games across 10 genres, from platformers and shooters to puzzles and racing.
+
+
+
+Learn More
+
+
+
+Your work will help advance agent architectures that balance fast action  
+with deeper planning and train agents that don't pause the game to think. A  
+strong agent learns the game as it plays and can adapt to ongoing changes.
+
+
+
+
+
+Total Prizes:
+
+$50,000
+
+
+Entry Deadline:
+
+February 22, 2027
+
+
+
+
+
+Good luck,
+
+Yao Yan
+Data Scientist
+
+
+
+
+
+Kaggle, Inc 1600 Amphitheatre Pkwy Mountain View, CA 94043
+
+This email was sent to ferik1brahim@gmail.com because you indicated that  
+you'd like to receive news and updates about Kaggle. If you don't want to  
+receive these emails in the future, please unsubscribe here. You can also  
+change your preferences on your account's profile page by logging in at  
+kaggle.com.
+
+
+
+
+
+--000000000000eddf6f066193f6b5
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!doctype html>
+<html xmlns=3Dhttp://www.w3.org/1999/xhtml xmlns:v=3Durn:schemas-microsoft-=
+com:vml xmlns:o=3Durn:schemas-microsoft-com:office:office lang=3Den xml:lan=
+g=3Den>
+  <head>
+    <meta http-equiv=3DContent-Type content=3D"text/html; charset=3DUTF-8">
+    <title>Competition Launch: Generalist Gaming Agents </title>
+    <style type=3Dtext/css>
+      /* 1. Import Google Sans Flex as a single Variable Font */
+      @font-face {
+        font-family: 'Google Sans Flex';
+        font-style: normal;
+        font-weight: 100 1000;
+        font-display: swap;
+        src: url(https://fonts.gstatic.com/s/googlesansflex/v5/S6uywpg9Z7C7=
+XN0H4h0UfL_vYQ1S8Pla086_y-U.woff2) format('woff2');
+      }
+      /* 2. Set the default font for the document */
+      html {
+        background: #f5f5f5;
+        font-family: "Google Sans Flex", sans-serif;
+      }
+      /* WINDOWS 10 MAIL LINK FIX */
+      a {
+        text-decoration: none;
+      }
+      /* iOS GMAIL WEB FONT SIZE FIX */
+      .gmail-fix {
+        display: none;
+        display: none !important;
+      }
+      /* iOS GMAIL APP WIDTH FIX */
+      u + #new-gmail-fix {
+        display: block !important;
+      }
+      .cta-hover:hover {
+        background-color: #639420 !important;
+        color: #ffffff !important;
+      }
+      /* 3. Apply Google Sans Flex to all visual elements */
+      .overline {
+        font-family: "Google Sans Flex", sans-serif;
+        font-size: 10px;
+        padding: 0;
+        margin: 0;
+        color: #202124;
+        letter-spacing: 1px;
+        text-transform: capitalize;
+      }
+      h1 {
+        font-family: "Google Sans Flex", sans-serif;
+        font-weight: 700;
+        font-size: 36px;
+        color: #202124;
+        letter-spacing: -0.02px;
+        margin: 0;
+      }
+      .body1 {
+        font-family: "Google Sans Flex", sans-serif;
+        font-size: 16px;
+        color: #3c4043;
+        letter-spacing: -0.02px;
+        line-height: 24px;
+      }
+      h2 {
+        font-family: "Google Sans Flex", sans-serif;
+        font-weight: 700;
+        font-size: 28px;
+        color: #202124;
+        letter-spacing: -0.02px;
+        margin: 38px 0 0 0;
+      }
+      .side-padding {
+        padding: 0 92px 0 92px;
+        margin: 0;
+      }
+      @media screen and (min-width: 600px) {
+        .side-padding {
+          padding: 0 92px 0 92px;
+          margin: 0;
+        }
+      }
+      @media screen and (max-width: 600px) {
+        .side-padding {
+          padding: 0 24px 0 24px;
+          margin: 0;
+        }
+      }
+    </style>
+    <!--[if mso]>
+      <style type=3D"text/css">
+        table {
+          border-collapse: collapse;
+          mso-table-lspace: 0pt;
+          mso-table-rspace: 0pt;
+        }
+        table td {
+          border-collapse: collapse;
+        }
+        .mso-cta {
+          padding: 10px 0 10px 0 !important;
+          font-weight: bold !important;
+        }
+      </style>
+    <![endif]-->
+  </head>
+  <body bgcolor=3D#F5F5F5 style=3D"padding: 0; margin: 0; background: #f5f5=
+f5">
+    <center>
+      <!-- OUTER WRAPPER -->
+      <table align=3Dcenter bgcolor=3D#F5F5F5 border=3D0 cellpadding=3D0 ce=
+llspacing=3D0 width=3D100% role=3Dpresentation>
+        <tbody>
+          <tr>
+            <td align=3Dcenter style=3D"padding: 0px 0 0 0">
+              <!-- CONTENT CONTAINER -->
+              <table align=3Dcenter border=3D0 cellpadding=3D0 cellspacing=
+=3D0 width=3D600 role=3Dpresentation>
+                <tbody>
+                  <!-- Corrected Background Top Spacer -->
+                  <tr bgcolor=3D#F5F5F5 height=3D32>
+                    <td style=3D"padding: 0; height: 32px"></td>
+                  </tr>
+                 =20
+                  <!-- Corrected Header Image Block -->
+                  <tr bgcolor=3D#F5F5F5>
+                    <td align=3Dcenter style=3D"padding: 0" width=3D600>
+                      <img alt=3DKaggle border=3D0 src=3Dhttps://storage.go=
+ogleapis.com/kaggle-media/Images/Header.png style=3D"
+                          display: block;
+                          outline: none;
+                          height: 260px;
+                          width: 600px;
+                        " width=3D600>
+                    </td>
+                  </tr>
+                 =20
+                  <!-- Background Mid Spacer -->
+                  <tr bgcolor=3D#F5F5F5 height=3D32>
+                    <td style=3D"padding: 0; height: 32px"></td>
+                  </tr>
+                  <!-- TEXT CONTENT CONTAINER -->
+                  <tr bgcolor=3D#FFFFFF>
+                    <td align=3Dcenter style=3D"padding: 0" width=3D600>
+                      <table align=3Dcenter border=3D0 cellpadding=3D0 cell=
+spacing=3D0 width=3D600 role=3Dpresentation>
+                        <tbody>
+                          <tr bgcolor=3D#FFFFFF height=3D60>
+                            <td style=3D"padding: 0; height: 60px"></td>
+                          </tr>
+                         =20
+                          <!-- COPY BLOCK 1 -->
+                          <tr bgcolor=3D#FFFFFF>
+                            <td class=3Dside-padding style=3D"padding: 0 44=
+px">
+                              <p style=3D"
+                                  font-family: &#39;Inter&#39;, sans-serif;
+                                  font-weight: 500;
+                                  font-size: 16px;
+                                  color: #3c4043;
+                                  letter-spacing: -0.02px;
+                                  line-height: 24px;
+                                  margin: 0 0 16px 0;
+                                ">
+                                Hi Ferik Brahim,
+                              </p>
+                              <p style=3D"
+                                  font-family: &#39;Inter&#39;, sans-serif;
+                                  font-weight: 500;
+                                  font-size: 16px;
+                                  color: #3c4043;
+                                  letter-spacing: -0.02px;
+                                  line-height: 24px;
+                                  margin: 0 0 16px 0;
+                                ">
+                                Most AI agents only succeed in the single e=
+nvironment they were trained for, or in turn-based tasks that pause while t=
+he model thinks.
+=20
+                              </p>
+                            </td>
+                          </tr>
+                          <!-- COPY BLOCK 2 -->
+                          <tr bgcolor=3D#FFFFFF>
+                            <td class=3Dside-padding style=3D"padding: 0 44=
+px">
+                              <p style=3D"
+                                  font-family: &#39;Inter&#39;, sans-serif;
+                                  font-weight: 500;
+                                  font-size: 16px;
+                                  color: #3c4043;
+                                  letter-spacing: -0.02px;
+                                  line-height: 24px;
+                                  margin: 0;
+                                ">
+                                In this competition, you&#39;ll build one o=
+ffline agent to play 32 browser games across 10 genres, from platformers an=
+d shooters to puzzles and racing.=20
+                              </p>
+                            </td>
+                          </tr>
+                          <!-- CTA BUTTON -->
+                          <tr bgcolor=3D#FFFFFF>
+                            <td align=3Dcenter style=3D"padding: 24px 0">
+                              <div>
+                                <!--[if mso]>
+                                  <v:roundrect
+                                    xmlns:v=3D"urn:schemas-microsoft-com:vm=
+l"
+                                    xmlns:w=3D"urn:schemas-microsoft-com:of=
+fice:word"
+                                    href=3D"https://www.kaggle.com/competit=
+ions/generalist-gaming-agent/overview?utm_medium=3Demail&utm_source=3Dgamma=
+&utm_campaign=3Dcomp+generalist+nov+2026"=20
+                                    style=3D"height: 36px; v-text-anchor: m=
+iddle; width: 200px;"
+                                    arcsize=3D"50%"
+                                    strokecolor=3D"#e6e6e8"
+                                    fillcolor=3D"#fafafb"
+                                  >
+                                    <w:anchorlock />
+                                    <center style=3D"color: #2f353e; font-f=
+amily: sans-serif; font-size: 13px; font-weight: bold;">
+                                      Learn More &#10141;
+                                    </center>
+                                  </v:roundrect>
+                                <![endif]-->
+                                <a href=3Dhttps://c.gle/AGSJxQz8m9-xHAVfx5l=
+fO_7AOITbguWFyGwwpTgdkDMnNEyKBXhvtwex4U5DI_TJ28BCH-kEGROYr0OaB2AMOgmVUi_nJC=
+-88juJAk3UtaaWJ8EvN8d7BM6BEUnaUn-Chl4VJ7YrhKEoWrQ_OzQHKu0nBz0yRLC_1hkicPv8X=
+q9b3YjbGy6XWhnhNqYk1DbxOXK_MIIvaAhzsAnRa7g0ZpflvPjujTLiXt4IYjlevipRd0Op5s_H=
+KnngVVmSVUdThMUBNrbr-nqhhhYA6-0 style=3D"
+                                    background-color: #000000;
+                                    padding: 11px 24px;
+                                    border-radius: 20px;
+                                    font-family: &#39;Inter&#39;, sans-seri=
+f;
+                                    font-weight: 600;
+                                    font-size: 14px;
+                                    color: #ffffff;
+                                    letter-spacing: 0;
+                                    display: inline-block;
+                                    text-align: center;
+                                    text-decoration: none;
+                                    -webkit-text-size-adjust: none;
+                                    mso-hide: all;
+                                  " title=3D"Learn More">
+                                  <!-- The clickable text -->
+                                  <span style=3D"vertical-align: middle;">L=
+earn More</span>
+                                 =20
+                                  <!-- The clickable arrow icon linked to t=
+he same URL -->
+                                  <img src=3Dhttps://storage.googleapis.com=
+/kaggle-media/Images/Icon.png alt=3D"" border=3D0 width=3D14 height=3D14 st=
+yle=3D"
+                                      display: inline-block;=20
+                                      vertical-align: middle;=20
+                                      margin-left: 8px;
+                                      outline: none;
+                                    ">
+                                </a>
+                              </div>
+                            </td>
+                          </tr>
+                          <!-- MAIN BODY PARAGRAPH -->
+                          <tr bgcolor=3D#FFFFFF>
+                            <td class=3Dside-padding style=3D"padding: 0 44=
+px 20px 44px">
+                              <p style=3D"
+                                  font-family: &#39;Inter&#39;, sans-serif;
+                                  font-weight: 500;
+                                  font-size: 16px;
+                                  color: #3c4043;
+                                  letter-spacing: -0.02px;
+                                  line-height: 24px;
+                                  margin: 0;
+                                ">
+                                Your work will help advance agent architect=
+ures that balance fast action with deeper planning and train agents that do=
+n&#39;t pause the game to think. A strong agent learns the game as it plays=
+ and can adapt to ongoing changes.
+
+
+                              </p>
+                            </td>
+                          </tr>
+                          <!-- PRIZE / DEADLINE STATS CARD -->
+                          <tr bgcolor=3D#FFFFFF>
+                            <td class=3Dside-padding align=3Dcenter style=
+=3D"padding: 10px 44px 30px 44px;">
+                              <!--[if (gte mso 9)|(IE)]>
+                              <table align=3D"center" border=3D"0" cellspac=
+ing=3D"0" cellpadding=3D"0" width=3D"512">
+                                <tr>
+                                  <td style=3D"padding: 0;">
+                              <![endif]-->
+                              <table border=3D0 cellpadding=3D0 cellspacing=
+=3D0 width=3D100% style=3D"border: 1px solid #E6E6E8; border-radius: 16px; =
+border-collapse: separate; background-color: #FFFFFF; width: 100%; max-widt=
+h: 512px; margin: 0 auto;" role=3Dpresentation>
+                                <tbody>
+                                  <tr>
+                                    <td align=3Dcenter style=3D"padding: 24=
+px 0 24px 0; font-size: 0; text-align: center;">
+                                      <!--[if (gte mso 9)|(IE)]>
+                                      <table align=3D"center" border=3D"0" =
+cellspacing=3D"0" cellpadding=3D"0" width=3D"100%">
+                                        <tr>
+                                          <td align=3D"center" valign=3D"to=
+p" width=3D"50%">
+                                      <![endif]-->
+                                      <div class=3Dspan-3 style=3D"
+                                          display: inline-block;
+                                          vertical-align: top;
+                                          width: 100%;
+                                          max-width: 250px;
+                                        ">
+                                        <h3 style=3D"
+                                            font-family: &#39;Inter&#39;, s=
+ans-serif;
+                                            font-weight: 700;
+                                            font-size: 16px;
+                                            color: #202124;
+                                            letter-spacing: -0.01px;
+                                            text-align: center;
+                                            margin: 0;
+                                            line-height: 20px;
+                                          ">
+                                          Total Prizes:
+                                        </h3>
+                                        <p style=3D"
+                                            font-family: &#39;Inter&#39;, s=
+ans-serif;
+                                            font-weight: 500;
+                                            font-size: 16px;
+                                            color: #3c4043;
+                                            letter-spacing: -0.02px;
+                                            line-height: 24px;
+                                            margin: 4px 0 0 0;
+                                          ">
+                                          $50,000
+                                        </p>
+                                      </div>
+                                      <!--[if (gte mso 9)|(IE)]>
+                                      </td>
+                                      <td align=3D"center" valign=3D"top" w=
+idth=3D"50%">
+                                      <![endif]-->
+                                      <div class=3Dspan-3 style=3D"
+                                          display: inline-block;
+                                          vertical-align: top;
+                                          width: 100%;
+                                          max-width: 250px;
+                                        ">
+                                        <h3 style=3D"
+                                            font-family: &#39;Inter&#39;, s=
+ans-serif;
+                                            font-weight: 700;
+                                            font-size: 16px;
+                                            color: #202124;
+                                            letter-spacing: -0.01px;
+                                            text-align: center;
+                                            margin: 0;
+                                            line-height: 20px;
+                                          ">
+                                          Entry Deadline:
+                                        </h3>
+                                        <p style=3D"
+                                            font-family: &#39;Inter&#39;, s=
+ans-serif;
+                                            font-weight: 500;
+                                            font-size: 16px;
+                                            color: #3c4043;
+                                            letter-spacing: -0.02px;
+                                            line-height: 24px;
+                                            margin: 4px 0 0 0;
+                                          ">
+                                          February 22, 2027
+                                        </p>
+                                      </div>
+                                      <!--[if (gte mso 9)|(IE)]>
+                                          </td>
+                                        </tr>
+                                      </table>
+                                      <![endif]-->
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                              <!--[if (gte mso 9)|(IE)]>
+                                  </td>
+                                </tr>
+                              </table>
+                              <![endif]-->
+                            </td>
+                          </tr>
+                          <!-- SIGN-OFF SECTION -->
+                          <tr bgcolor=3D#FFFFFF>
+                            <td class=3Dside-padding style=3D"padding: 0 44=
+px 40px 44px">
+                              <p style=3D"
+                                  font-family: &#39;Inter&#39;, sans-serif;
+                                  font-weight: 500;
+                                  font-size: 16px;
+                                  color: #3c4043;
+                                  letter-spacing: -0.02px;
+                                  line-height: 24px;
+                                  margin: 0;
+                                ">
+                                Good luck,<br><br>
+                                Yao Yan<br>
+                                Data Scientist
+                              </p>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </td>
+                  </tr>
+                  <!-- FOOTER SECTION -->
+                  <tr>
+                    <td class=3Dside-padding style=3D"padding: 0 24px">
+                      <p style=3D"
+                          font-family: &#39;Inter&#39;, sans-serif;
+                          font-weight: 500;
+                          font-size: 12px;
+                          color: #5f6368;
+                          padding-top: 30px;
+                          letter-spacing: 0;
+                          text-align: center;
+                          line-height: 20px;
+                          margin: 0;
+                        ">
+                        Kaggle, Inc 1600 Amphitheatre Pkwy Mountain View, C=
+A 94043
+                      </p>
+                      <p style=3D"
+                          font-family: &#39;Inter&#39;, sans-serif;
+                          font-weight: 500;
+                          font-size: 12px;
+                          color: #5f6368;
+                          letter-spacing: 0;
+                          text-align: center;
+                          line-height: 20px;
+                          margin: 8px 0 0 0;
+                        ">
+                        This email was sent to ferik1brahim@gmail.com becau=
+se you indicated that you&#39;d like to receive news and updates about Kagg=
+le. If you don&#39;t want to receive these emails in the future, please
+                        <a href=3Dhttps://c.gle/AGSJxQziZttCcAJqMGT_7ZwGa45=
+QgXUlnr_SZicrsnPCO5E7kkfEaa_VHPNf8AjEyIvwFg0CV4SBF3BZQRQoo-lBGm4Pycmluzwhgm=
+edjkvt9HCj5NS2hiujmQeB0rUG4yn22YQvCWNucU1sSXMdYcKcJcqkqupuEOwc8Tq-Wy6Zwsrlb=
+3E7_ZLbEUkD5TDHHmdDtiiXELoiQDxFGI-37xF0Ttmdx4DSRg style=3D"color: #000000; =
+text-decoration: underline" title=3D"Unsubscribe here">unsubscribe here</a>=
+. You can also change your preferences on your account&#39;s profile page b=
+y logging in at
+                        <a href=3Dhttps://c.gle/AGSJxQz_Rumz-BpaY2nz8jVao5O=
+2JUr_zXZQDnb6or-Do85OisjKrJDYzN7qPlHI6lJ9USQf5wqxctMXKtIsqbww3Py9BQSxm-YjL4=
+kD7Z1UcbI4ZvMS style=3D"color: #000000; text-decoration: underline" title=
+=3DKaggle.com>kaggle.com</a>.
+                      </p>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </center>
+  <img alt=3D"" height=3D1 width=3D3 src=3Dhttps://notifications.google.com=
+/g/img/AGSJxQybUuHRfnDA3495zGCIX0HSW8p7n2dNDNBJ80bvCp2V8BXshWMNBBAqfjkxKWI3=
+y5Gz7BENBIJAUTdO6pgQeozI-mvWNY_U5jW6ZOz-WwNq93u1Mx3GN3fMKewo-p7UY2B_7Q.gif>=
+</body>
+</html>
+
+--000000000000eddf6f066193f6b5--
